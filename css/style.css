@@ -765,15 +765,14 @@ tbody tr:last-child td {
     transform-style: preserve-3d;
 }
 
-.transport-flip:hover .transport-flip-inner {
-    transform: rotateY(180deg);
-}
-
 /* Kääntö vain laitteilla, joissa on hiiri. Kosketusnäytöllä napautus jättäisi kortin käännetyksi 
 eikä käännä korttia enää takaisin oikeinpäin, jolloin ohjeteksti jäisi piiloon.
-pointer: fine varmistaa, koska osa puhelimista ilmoittaa hover-tuen väärin.
+pointer: fine varmistaa, koska osa puhelimista voi ilmoittaa hover-tuen väärin.
 min-width: 701px on max-width: 700px vastakohta. Kortit kääntyvät siis vain silloin,
-kun ne ovat 2 x 2 ruudukossa leveällä näytöllä. */
+kun ne ovat 2 x 2 ruudukossa leveällä näytöllä. 
+Nämä varmistukset jätän, vaikka alkuperäinen syy siihen, miksi puhelintestillä 
+nämä kortit kääntyivät, oli todennäköisesti se, että yläpuolelle oli jäänyt 
+vanha sääntö.*/
 @media (hover: hover) and (pointer:fine) and (min-width: 701px) {
     .transport-flip:hover .transport-flip-inner {
         transform: rotateY(180deg);
