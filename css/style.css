@@ -424,7 +424,7 @@ tbody tr:last-child td {
 .carousel-item {
     flex: 0 0 40%; /*kuvat vievät 40% tilasta, eivät veny*/
     scroll-snap-align: center; /*snap-toiminto, kuvat pysähtyvät vierittäessä */
-    scroll-margin-top: 120px; /* numeropallon klikkaus jättää tilaa sticky-headerille, jottei header peitä kuvaa */
+    scroll-margin-top: 180px; /* numeropallon klikkaus jättää tilaa sticky-headerille, jottei header peitä kuvaa */
     border-radius: 6px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
@@ -770,8 +770,9 @@ tbody tr:last-child td {
 }
 
 /* Kääntö vain laitteilla, joissa on hiiri. Kosketusnäytöllä napautus jättäisi kortin käännetyksi 
-eikä käännä korttia enää takaisin oikeinpäin, jolloin ohjeteksti jäisi piiloon */
-@media (hover: hover) {
+eikä käännä korttia enää takaisin oikeinpäin, jolloin ohjeteksti jäisi piiloon.
+pointer: fine varmistaa, koska osa puhelimista ilmoittaa hover-tuen väärin */
+@media (hover: hover) and (pointer:fine) {
     .transport-flip:hover .transport-flip-inner {
         transform: rotateY(180deg);
     }
